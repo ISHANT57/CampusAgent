@@ -1,17 +1,61 @@
+<div align="center">
+
 # CampusBrain Agent
+
+**An AI agent for students and staff: it takes a question in plain language, decides which tools it needs, runs them, and returns a cited answer with its full reasoning trace visible.**
 
 [![CI](https://github.com/ISHANT57/CampusAgent/actions/workflows/ci.yml/badge.svg)](https://github.com/ISHANT57/CampusAgent/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Postgres](https://img.shields.io/badge/Postgres-4169E1?logo=postgresql&logoColor=white)
 
-An AI agent for students and staff that takes a question in plain language, decides which tools it needs (college knowledge base, web search, web pages, calculator), runs them, and returns a cited answer with its full reasoning trace visible.
+[Live demo](https://campus-agent-six.vercel.app) ·
+[Screenshots](#screenshots) ·
+[Features](#features) ·
+[How it works](#how-it-works) ·
+[Getting started](#getting-started) ·
+[Project structure](#project-structure)
 
-**Live demo:** https://campus-agent-six.vercel.app
+<img src="docs/screenshots/run-answer.png" alt="A finished agent run: a cited answer with its source rail" width="100%" />
+
+</div>
+
+> **About the screenshots.** They show the real frontend running a **scripted agent run** for a fictional institution ("Northfield Institute of Technology"). The goal, the tool results, the answer and the policy text are made up for the demo. They are not output from a live model, CampusBrain or a real institution's documents. The live demo link is the real deployment.
 
 ## Overview
 
 A chatbot answers from one prompt; a RAG system answers from one retrieval. This project is the layer above both: a tool-calling loop (think, call a tool, observe, repeat) that chooses its own steps under a hard budget and records every step. Retrieval over college documents is just one of its tools. It is served by [CampusBrain](https://github.com/ISHANT57/CampusBrain) ([live](https://campus-brain-inky.vercel.app)), a separate RAG service that this repo only calls over HTTP. Users can try it on a small hosted trial allowance or bring their own LLM API key.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/home.png"><img src="docs/screenshots/home.png" alt="Home screen with a goal box and example tasks" width="100%" /></a>
+      <br/><b>Give it a goal</b><br/>
+      One input, a run history on the left, and example goals that show which tools each one needs (knowledge base, calculator, web search).
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/run-trace.png"><img src="docs/screenshots/run-trace.png" alt="The reasoning trace of a run" width="100%" /></a>
+      <br/><b>The reasoning trace</b><br/>
+      Every thought, tool call and observation is recorded and streamed to the page, with the arguments and latency of each tool call.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/settings.png"><img src="docs/screenshots/settings.png" alt="Bring-your-own-key provider settings with a connection test" width="100%" /></a>
+      <br/><b>Bring your own key</b><br/>
+      Pick one of 9 providers, then test the connection. The test checks that the model really calls tools, because some models accept the parameter and silently ignore it.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/mobile.png"><img src="docs/screenshots/mobile.png" alt="Mobile layout" width="100%" /></a>
+      <br/><b>Mobile</b><br/>
+      The same screens in a phone layout.
+    </td>
+  </tr>
+</table>
 
 ## Features
 
