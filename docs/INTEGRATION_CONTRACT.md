@@ -45,12 +45,12 @@ response shape. Estimated total: ~65 lines.
 
 **Why this is necessary.**
 P1's only credential today is a human JWT from `POST /auth/login`
-([`app/api/v1/auth.py:21`](../CollegeRag/backend/app/api/v1/auth.py#L21)),
+([`app/api/v1/auth.py:21`](https://github.com/ISHANT57/CampusBrain/blob/main/backend/app/api/v1/auth.py)),
 which requires an email and password, expires in 60 minutes
-([`app/core/config.py:28`](../CollegeRag/backend/app/core/config.py#L28)), and
+([`app/core/config.py:28`](https://github.com/ISHANT57/CampusBrain/blob/main/backend/app/core/config.py)), and
 is rate-limited to 5/min. `/search` is gated behind
 `require_role(ADMIN, SUPER_ADMIN)`
-([`app/api/v1/search.py:22`](../CollegeRag/backend/app/api/v1/search.py#L22)).
+([`app/api/v1/search.py:22`](https://github.com/ISHANT57/CampusBrain/blob/main/backend/app/api/v1/search.py)).
 
 For P2 to search, it would have to store an administrator's password and
 re-login hourly. That is wrong on three counts:
@@ -94,7 +94,7 @@ New settings: `SERVICE_API_KEY` (unset = feature off), `SERVICE_API_KEY_ORG_ID`
 - Unset by default — existing deployments are unaffected.
 - Rate limiting: the service key gets its own bucket via `rate_limit_key`,
   which already prefers an identity over an IP
-  ([`app/core/rate_limit.py:11`](../CollegeRag/backend/app/core/rate_limit.py#L11)).
+  ([`app/core/rate_limit.py:11`](https://github.com/ISHANT57/CampusBrain/blob/main/backend/app/core/rate_limit.py)).
   Add `api_key:<hash>` as a key type. Without this, P2 shares one IP bucket
   with everything else behind its egress address.
 
@@ -108,7 +108,7 @@ New settings: `SERVICE_API_KEY` (unset = feature off), `SERVICE_API_KEY_ORG_ID`
 
 **Why this is necessary.**
 P1 exposes `GET /documents/{id}` but no listing
-([`app/api/v1/documents.py`](../CollegeRag/backend/app/api/v1/documents.py)).
+([`app/api/v1/documents.py`](https://github.com/ISHANT57/CampusBrain/blob/main/backend/app/api/v1/documents.py)).
 An agent cannot plan against knowledge it cannot enumerate.
 
 Concretely: given *"summarize the hostel rules,"* the agent's first decision is
@@ -144,7 +144,7 @@ This is the gap that makes Vision Goal A impossible as stated.
 
 Summarization is a **whole-document** operation. P1's retrieval returns at most
 20 chunks ranked by similarity to a query
-([`app/schemas/chat.py`](../CollegeRag/backend/app/schemas/chat.py), `top_k ≤ 20`).
+([`app/schemas/chat.py`](https://github.com/ISHANT57/CampusBrain/blob/main/backend/app/schemas/chat.py), `top_k ≤ 20`).
 A summary built from the 5 fragments most similar to the phrase "hostel rules"
 is not a summary of the hostel rules — it is a summary of the parts that happen
 to repeat that phrase. Sections about visitor policy or fee timelines, which any
@@ -163,13 +163,13 @@ GET /api/v1/documents/{id}/text?page_from=&page_to=
 
 The data already exists and is already assembled — `chunks` rows carry
 `document_id`, `page_number`, `chunk_index`, and `text`
-([`app/models/chunk.py`](../CollegeRag/backend/app/models/chunk.py)). This is
+([`app/models/chunk.py`](https://github.com/ISHANT57/CampusBrain/blob/main/backend/app/models/chunk.py)). This is
 one ordered query plus a group-by. **No re-extraction, no storage read, no OCR.**
 
 **Bound it:** cap the response (e.g. 200 pages or ~1 MB) and require the page
 range beyond that. An unbounded full-text endpoint on a 512 Mi instance is an
 OOM waiting to happen — P1 already learned this lesson with uvicorn workers
-([`DEPLOYMENT_JOURNAL.md`](../CollegeRag/DEPLOYMENT_JOURNAL.md)).
+([`DEPLOYMENT_JOURNAL.md`](https://github.com/ISHANT57/CampusBrain/blob/main/DEPLOYMENT_JOURNAL.md)).
 
 **Effort:** ~20 lines. **Backward compatibility:** new route.
 
@@ -182,7 +182,7 @@ OOM waiting to happen — P1 already learned this lesson with uvicorn workers
 **Why this would help.**
 Once the agent knows a document exists (P1-CHANGE-2), the natural next action is
 *"search within it."* Today `SearchRequest` carries only `query`, `top_k`, and
-`mode` ([`app/schemas/search.py`](../CollegeRag/backend/app/schemas/search.py)),
+`mode` ([`app/schemas/search.py`](https://github.com/ISHANT57/CampusBrain/blob/main/backend/app/schemas/search.py)),
 so every search hits the whole corpus. The agent must over-fetch and filter
 client-side — wasteful, and it can silently drop the right passage below the
 `top_k` cut.
@@ -195,7 +195,7 @@ collection_id: int | None = None
 - Keyword path: an extra `AND` in the existing SQL.
 - Semantic path: a Qdrant payload filter — the payload **already carries**
   `document_id` and `org_id`
-  ([`app/services/document_processing_service.py`](../CollegeRag/backend/app/services/document_processing_service.py)),
+  ([`app/services/document_processing_service.py`](https://github.com/ISHANT57/CampusBrain/blob/main/backend/app/services/document_processing_service.py)),
   so no re-indexing is needed.
 
 **Effort:** ~15 lines. **Backward compatibility:** total — omitted fields
@@ -251,6 +251,6 @@ should have had.
 | P2 tolerates P1 being cold, slow, throttled, or down — degraded answer, never a 500 | P2 |
 | P1 never depends on P2 in any direction | both |
 
-The mapping layer ([`app/tools/knowledge.py`](backend/app/tools/knowledge.py),
+The mapping layer ([`app/tools/knowledge.py`](../backend/app/tools/knowledge.py),
 per `ARCHITECTURE.md §B7`) is the single file that knows P1's wire format. That
 is deliberate: swapping P1 for any other retrieval service is a one-file change.

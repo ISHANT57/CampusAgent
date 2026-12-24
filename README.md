@@ -74,7 +74,7 @@ A chatbot answers from one prompt; a RAG system answers from one retrieval. This
 - **Backend**: Python 3.12, FastAPI, SQLAlchemy 2 + Alembic, Postgres (psycopg3), Pydantic Settings, httpx (no vendor LLM SDKs), slowapi, structlog
 - **Frontend**: React 18, TypeScript, Vite, Tailwind CSS 4, Radix UI, react-markdown
 - **Testing**: pytest, Vitest + Testing Library, Playwright
-- **Deployment**: Docker on Render (backend), Vercel (frontend), Neon Postgres; see [DEPLOYMENT.md](DEPLOYMENT.md)
+- **Deployment**: Docker on Render (backend), Vercel (frontend), Neon Postgres; see [DEPLOYMENT.md](docs/DEPLOYMENT.md)
 
 ## How it works
 
@@ -97,7 +97,7 @@ flowchart LR
 3. Every thought, tool call, observation and answer is written to the `steps` table. The next prompt is built from these rows, and the SSE endpoint and the evaluation metrics both read from them too.
 4. `backend/app/tools/knowledge.py` is the only module that knows about CampusBrain. It maps CampusBrain's responses to this repo's own types, so the retrieval backend can be swapped by changing that one file.
 
-Design docs: [VISION](VISION.md), [PRD](PRD.md), [ARCHITECTURE](ARCHITECTURE.md), [PROVIDER_ARCHITECTURE](PROVIDER_ARCHITECTURE.md), [INTEGRATION_CONTRACT](INTEGRATION_CONTRACT.md), [FRONTEND_DESIGN](FRONTEND_DESIGN.md), [DEPLOYMENT](DEPLOYMENT.md), and [spike/PROVIDER_EVALUATION.md](spike/PROVIDER_EVALUATION.md) (an early experiment on which free-tier models handle tool calling reliably).
+Design docs: [VISION](docs/VISION.md), [PRD](docs/PRD.md), [ARCHITECTURE](docs/ARCHITECTURE.md), [PROVIDER_ARCHITECTURE](docs/PROVIDER_ARCHITECTURE.md), [INTEGRATION_CONTRACT](docs/INTEGRATION_CONTRACT.md), [FRONTEND_DESIGN](docs/FRONTEND_DESIGN.md), [DEPLOYMENT](docs/DEPLOYMENT.md), and [spike/PROVIDER_EVALUATION.md](spike/PROVIDER_EVALUATION.md) (an early experiment on which free-tier models handle tool calling reliably).
 
 ## Getting started
 
@@ -198,12 +198,12 @@ frontend/
   src/            pages (Home, RunView, Settings), run timeline components, API client
   e2e/            Playwright smoke test
 spike/            early provider-evaluation scripts and results
-*.md              design documents (vision, PRD, architecture, roadmap, deployment)
+docs/             design documents (vision, PRD, architecture, roadmap, deployment) and screenshots
 ```
 
 ## Roadmap
 
-[ROADMAP.md](ROADMAP.md) and [DEVELOPMENT_STRATEGY.md](DEVELOPMENT_STRATEGY.md) describe the planned phases. Treat them as the design record, not a live progress tracker. Not built yet:
+[ROADMAP.md](docs/ROADMAP.md) and [DEVELOPMENT_STRATEGY.md](docs/DEVELOPMENT_STRATEGY.md) describe the planned phases. Treat them as the design record, not a live progress tracker. Not built yet:
 
 - automatic failover between LLM providers (`LLM_FALLBACK_PROVIDER` is validated at startup but no router uses it yet)
 - plan/replan/reflect phases, long-term memory and human-in-the-loop approvals

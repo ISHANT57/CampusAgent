@@ -4,7 +4,7 @@ Complete design. No code.
 
 Companion to [MASTERGUIDE.md](MASTERGUIDE.md) and
 [DEVELOPMENT_STRATEGY.md](DEVELOPMENT_STRATEGY.md). Findings marked M0/Fn come
-from [spike/PROVIDER_EVALUATION.md](spike/PROVIDER_EVALUATION.md).
+from [spike/PROVIDER_EVALUATION.md](../spike/PROVIDER_EVALUATION.md).
 
 ---
 

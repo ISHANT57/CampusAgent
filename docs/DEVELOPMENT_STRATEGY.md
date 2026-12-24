@@ -77,7 +77,7 @@ See `spike/PROVIDER_EVALUATION.md` for M0's findings and the frozen decision:
 ### M5 — FastAPI skeleton + health
 - **Goal**: App boots; `/health` returns 200; `/health/deps` checks Neon separately.
 - **Why it exists**: Somewhere to hang the API at M23, and a smoke test that the app assembles.
-- **Concepts**: Liveness vs readiness — a liveness probe that checks dependencies kills a healthy process when a dependency blips. Project 1 kept `/health` deliberately dependency-free ([`main.py:40`](../CollegeRag/backend/app/main.py#L40)).
+- **Concepts**: Liveness vs readiness — a liveness probe that checks dependencies kills a healthy process when a dependency blips. Project 1 kept `/health` deliberately dependency-free ([`main.py:40`](https://github.com/ISHANT57/CampusBrain/blob/main/backend/app/main.py)).
 - **Alternatives & trade-off**: One health endpoint that checks everything — simpler, and it causes restart loops under partial outage.
 - **Files**: `app/main.py`, `app/api/v1/health.py`.
 - **DoD**: `/health` returns 200 with the database stopped; `/health/deps` reports the failure without the process dying.
