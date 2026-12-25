@@ -209,3 +209,7 @@ docs/             design documents (vision, PRD, architecture, roadmap, deployme
 - plan/replan/reflect phases, long-term memory and human-in-the-loop approvals
 - async runs with a queue and workers (runs are in-process background tasks today)
 - a LangGraph port for comparison
+
+## License
+
+[MIT](LICENSE)
